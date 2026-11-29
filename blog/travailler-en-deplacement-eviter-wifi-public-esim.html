@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travailler en déplacement : éviter le Wi-Fi public et utiliser une eSIM | Web &amp; Passion</title>
+    <meta
+      name="description"
+      content="Indépendants, artisans et entrepreneurs en déplacement : pourquoi éviter les Wi-Fi publics pour gérer votre site ou vos mails, et comment sécuriser votre connexion avec une eSIM à l'étranger."
+    >
+    <meta name="robots" content="index, follow">
+    <link
+      rel="canonical"
+      href="https://webetpassion.fr/blog/travailler-en-deplacement-eviter-wifi-public-esim.html"
+    >
+
+    <!-- Open Graph / Réseaux sociaux -->
+    <meta property="og:type" content="article">
+    <meta
+      property="og:title"
+      content="Travailler en déplacement ou à l'étranger : pourquoi éviter le Wi-Fi public (et utiliser une eSIM) | Web &amp; Passion"
+    >
+    <meta
+      property="og:description"
+      content="Risques des réseaux Wi-Fi ouverts, bonnes pratiques de connexion (HTTPS, SFTP, MFA) et intérêt de la carte eSIM pour rester connecté en toute sécurité."
+    >
+    <meta
+      property="og:url"
+      content="https://webetpassion.fr/blog/travailler-en-deplacement-eviter-wifi-public-esim.html"
+    >
+    <meta property="og:site_name" content="Web &amp; Passion">
+    <meta property="article:published_time" content="2026-11-29">
+
+    <!-- Feuille de style partagée -->
+    <link rel="icon" type="image/webp" href="../assets/logo-web-passion.webp">
+    <link rel="apple-touch-icon" href="../assets/logo-web-passion.webp">
+    <link rel="stylesheet" href="assets/css/blog-article.css?v=20261126">
+
+    <style>
+      .article-content h3 {
+        font-size: 1.15rem;
+        color: var(--text-main);
+        margin-top: 1.4rem;
+        margin-bottom: 0.6rem;
+      }
+
+      .inset {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-left: 4px solid var(--primary);
+        border-radius: 8px;
+        padding: 1.1rem 1.25rem;
+        margin: 1.25rem 0;
+      }
+
+      .inset--error {
+        background-color: #fef2f2;
+        border-color: #fecaca;
+        border-left-color: var(--accent);
+      }
+
+      .inset--highlight {
+        background-color: #eff6ff;
+        border-color: #bfdbfe;
+      }
+
+      .inset-title {
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 0.4rem;
+      }
+
+      .inset p:last-child,
+      .inset ul:last-child {
+        margin-bottom: 0;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        margin: 1.25rem 0;
+      }
+
+      .article-content table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.92rem;
+      }
+
+      .article-content th {
+        font-weight: 700;
+        color: var(--text-main);
+        padding: 0.7rem 0.75rem 0.7rem 0;
+        border-bottom: 2px solid var(--text-main);
+      }
+
+      .article-content td {
+        padding: 0.7rem 0.75rem 0.7rem 0;
+        border-bottom: 1px solid #e2e8f0;
+        vertical-align: top;
+      }
+    </style>
+
+    <!-- Données structurées Schema.org -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://webetpassion.fr/blog/travailler-en-deplacement-eviter-wifi-public-esim.html"
+        },
+        "headline": "Travailler en déplacement ou à l'étranger : pourquoi éviter le Wi-Fi public (et utiliser une eSIM)",
+        "description": "Comment sécuriser ses accès professionnels, son site web et ses e-mails en déplacement grâce aux réseaux cellulaires et à l'eSIM.",
+        "datePublished": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "author": {
+          "@type": "Person",
+          "name": "Philippe Jireau",
+          "url": "https://webetpassion.fr"
+        },
+        "publisher": {
+          "@type": "ProfessionalService",
+          "name": "Web & Passion",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Saint-Maximin-la-Sainte-Baume",
+            "postalCode": "83470",
+            "addressRegion": "Provence-Alpes-Côte d'Azur",
+            "addressCountry": "FR"
+          },
+          "telephone": "+33771236136",
+          "url": "https://webetpassion.fr"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+    <!-- En-tête & Navigation principale -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a
+          href="../index.html"
+          class="brand-logo"
+          aria-label="Retour à l'accueil Web &amp; Passion"
+        >
+          <img
+            src="../assets/logo-web-passion.webp"
+            alt="Logo Web &amp; Passion"
+            width="44"
+            height="44"
+          >
+          <span>Web <span class="accent">&amp;</span> Passion</span>
+        </a>
+
+        <button
+          type="button"
+          class="burger-btn"
+          id="burgerBtn"
+          aria-expanded="false"
+          aria-controls="mainNav"
+          aria-label="Ouvrir le menu de navigation"
+        >
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+
+        <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
+          <ul>
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="../tarifs.html">Tarifs</a></li>
+            <li><a href="../applications.html">Applications</a></li>
+            <li>
+              <a href="index.html" class="active" aria-current="page"
+                >Blog IA &amp; Web</a
+              >
+            </li>
+            <li>
+              <a href="../contact.html" class="nav-cta">Demander un devis</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Fil d'Ariane SEO -->
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <div class="container">
+        <ol>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><span aria-hidden="true">/</span></li>
+          <li><a href="index.html">Blog</a></li>
+          <li><span aria-hidden="true">/</span></li>
+          <li aria-current="page">Travailler en déplacement &amp; eSIM</li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <main class="article-wrapper">
+      <div class="container article-grid">
+        <article class="article-content">
+          <header class="article-header">
+            <span class="article-badge">Mobilité &amp; Cybersécurité</span>
+            <h1>
+              Travailler en déplacement ou à l'étranger : pourquoi éviter le
+              Wi-Fi public (et utiliser une eSIM)
+            </h1>
+            <div class="article-meta">
+              <span>Par <strong>Philippe Jireau</strong> (Web &amp; Passion)</span>
+              <span>•</span>
+              <time datetime="2026-11-29">Publié le 29 novembre 2026</time>
+              <span>•</span>
+              <span>Temps de lecture : 4 min</span>
+            </div>
+            <p class="article-lead">
+              Que vous soyez indépendant, artisan ou dirigeant d'une PME, il
+              arrive souvent de devoir consulter ses e-mails, valider un devis
+              ou intervenir sur son site web depuis un hôtel, un salon
+              professionnel ou un aéroport. Pourtant, se connecter au premier
+              Wi-Fi gratuit disponible expose directement vos accès
+              professionnels.
+            </p>
+          </header>
+
+          <!-- Sommaire cliquable -->
+          <nav class="table-of-contents" aria-label="Sommaire de l'article">
+            <h2>Dans cet article</h2>
+            <ol>
+              <li>
+                <a href="#risques-wifi-public"
+                  >1. Les risques concrets d'un réseau Wi-Fi public</a
+                >
+              </li>
+              <li>
+                <a href="#bons-reflexes"
+                  >2. Les bons réflexes pour protéger vos accès</a
+                >
+              </li>
+              <li>
+                <a href="#solution-esim"
+                  >3. Pourquoi l'eSIM est idéale en déplacement à l'étranger</a
+                >
+              </li>
+              <li>
+                <a href="#checklist-depart"
+                  >4. Checklist express avant votre départ</a
+                >
+              </li>
+            </ol>
+          </nav>
+
+          <!-- Section 1 -->
+          <section id="risques-wifi-public">
+            <h2>1. Les risques concrets d'un réseau Wi-Fi public</h2>
+            <p>
+              Dans un café, une gare ou un hôtel, vous partagez le même réseau
+              local avec des dizaines d'inconnus. Sans protection adaptée, trois
+              menaces courantes pèsent sur votre activité :
+            </p>
+            <ul class="styled-list">
+              <li>
+                <strong>L'interception de trafic (Man-in-the-Middle) :</strong>
+                une personne malveillante placée sur le même réseau peut tenter
+                d'observer les échanges non chiffrés (par exemple un transfert
+                FTP classique au lieu de SFTP, ou un site sans HTTPS).
+              </li>
+              <li>
+                <strong>Les faux points d'accès (« Evil Twin ») :</strong> un
+                pirate crée un réseau nommé <em>« Hotel_Guest_Free »</em> pour
+                capturer votre connexion et vous rediriger vers de fausses pages
+                de connexion.
+              </li>
+              <li>
+                <strong>Le vol de session ou d'identifiants :</strong> accéder à
+                votre panneau d'hébergement, votre banque ou votre boîte mail
+                professionnelle sur un réseau inconnu augmente inutilement votre
+                surface d'exposition.
+              </li>
+            </ul>
+          </section>
+
+          <!-- Section 2 -->
+          <section id="bons-reflexes">
+            <h2>2. Les bons réflexes pour protéger vos accès</h2>
+            <p>
+              En déplacement, la règle la plus simple est de ne jamais faire
+              confiance au réseau local :
+            </p>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Situation</th>
+                    <th>À éviter</th>
+                    <th>Bonne pratique</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Connexion Internet</strong></td>
+                    <td>Wi-Fi ouvert d'aéroport ou de café</td>
+                    <td>Partage de connexion 4G/5G depuis votre mobile</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mise à jour de site web</strong></td>
+                    <td>FTP non chiffré (port 21)</td>
+                    <td>SFTP (port 22) ou SSH chiffré</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Comptes critiques</strong></td>
+                    <td>Mot de passe seul</td>
+                    <td>Double authentification (MFA) activée</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Section 3 -->
+          <section id="solution-esim">
+            <h2>3. Pourquoi l'eSIM est idéale en déplacement à l'étranger</h2>
+            <p>
+              En France ou en Europe, le partage de connexion 4G/5G depuis votre
+              forfait habituel suffit généralement. En revanche, dès que vous
+              voyagez hors Union européenne (par exemple aux États-Unis pour un
+              salon, une mission ou des vacances connectées), le hors-forfait
+              peut coûter très cher — ce qui pousse beaucoup de voyageurs à se
+              rabattre sur le Wi-Fi public.
+            </p>
+            <p>
+              La carte <strong>eSIM</strong> (carte SIM virtuelle intégrée aux
+              smartphones récents) résout ce problème :
+            </p>
+            <ul class="styled-list">
+              <li>
+                <strong>Sécurité :</strong> vous utilisez directement le réseau
+                cellulaire chiffré local au lieu d'un Wi-Fi public partagé, et
+                vous pouvez partager cette connexion avec votre ordinateur
+                portable.
+              </li>
+              <li>
+                <strong>Simplicité :</strong> aucune carte physique à acheter sur
+                place ni à échanger ; votre numéro français reste actif si
+                besoin pour recevoir vos SMS de validation bancaire.
+              </li>
+              <li>
+                <strong>Maîtrise du budget :</strong> vous choisissez un volume
+                de données prépayé à l'avance, sans mauvaise surprise sur votre
+                facture.
+              </li>
+            </ul>
+
+            <div class="inset inset--highlight">
+              <div class="inset-title">
+                Vous préparez un déplacement aux États-Unis ?
+              </div>
+              <p>
+                Si vous avez besoin de données mobiles fiables dès votre
+                arrivée aux USA pour éviter les Wi-Fi publics, des solutions
+                eSIM dédiées existent (comme <strong>Simbye</strong>).
+              </p>
+              <p>
+                Pour découvrir cet outil :
+                <a
+                  href="https://www.awin1.com/cread.php?awinmid=107814&amp;awinaffid=3169952&amp;ued=https%3A%2F%2Fsimbye.com%2Ffr%2Fproducts%2Fusa-data-esim%3F_pos%3D1%26_psq%3Detat%2Bunis%26_psid%3Da08a323c6%26_ss%3De"
+                  target="_blank"
+                  rel="noopener sponsored"
+                  >Voir l'offre eSIM États-Unis sur Simbye</a
+                >.<br>
+                <small
+                  >(Lien affilié : une commission peut m'être reversée sans
+                  frais supplémentaires pour vous.)</small
+                >
+              </p>
+            </div>
+          </section>
+
+          <!-- Section 4 -->
+          <section id="checklist-depart">
+            <h2>4. Checklist express avant votre départ</h2>
+            <ol class="styled-list">
+              <li>
+                Vérifier dans les réglages de votre smartphone qu'il est
+                <strong>débloqué opérateur et compatible eSIM</strong>.
+              </li>
+              <li>
+                Installer et tester votre profil eSIM en Wi-Fi chez vous avant
+                de partir.
+              </li>
+              <li>
+                Vérifier que vos accès critiques (messagerie, hébergeur, banque)
+                utilisent la <strong>double authentification (MFA)</strong>.
+              </li>
+              <li>
+                Désactiver la connexion automatique aux réseaux Wi-Fi ouverts sur
+                votre ordinateur et votre téléphone.
+              </li>
+            </ol>
+          </section>
+
+          <!-- Pont métier vers Web & Passion -->
+          <section id="accompagnement-web-passion" class="business-bridge">
+            <h2>
+              Besoin d'un site web sécurisé et facile à gérer, même à distance ?
+            </h2>
+            <p>
+              Basé à <strong>Saint-Maximin-la-Sainte-Baume</strong>,
+              j'accompagne les artisans, indépendants et PME pour mettre en
+              place des sites internet rapides, sécurisés (HTTPS, sauvegardes
+              automatiques, accès protégés) et simples à administrer.
+            </p>
+            <div class="cta-box">
+              <h3>Un projet web ou une question sécurité ?</h3>
+              <p>
+                Estimez votre projet en ligne ou contactez-moi directement pour
+                un échange rapide.
+              </p>
+              <div class="cta-buttons">
+                <a href="../applications.html" class="btn btn-primary"
+                  >Tester mes applications web</a
+                >
+                <a href="../contact.html" class="btn btn-secondary"
+                  >Demander un contact</a
+                >
+              </div>
+            </div>
+          </section>
+        </article>
+
+        <!-- Barre latérale -->
+        <aside
+          class="article-sidebar"
+          aria-label="Informations et services Web &amp; Passion"
+        >
+          <div class="sidebar-card">
+            <h3>Réflexes en mobilité</h3>
+            <p>
+              <strong>Réseau :</strong> 4G/5G ou eSIM plutôt que Wi-Fi public.<br>
+              <strong>Transferts :</strong> SFTP / SSH uniquement.<br>
+              <strong>Comptes :</strong> MFA activée partout.
+            </p>
+          </div>
+
+          <div class="sidebar-card">
+            <h3>À propos de l'auteur</h3>
+            <p>
+              <strong>Philippe Jireau</strong> — Créateur et développeur web
+              freelance chez <strong>Web &amp; Passion</strong> à
+              Saint-Maximin-la-Sainte-Baume (Var).
+            </p>
+            <a href="../tarifs.html" class="sidebar-link"
+              >Découvrir mes prestations →</a
+            >
+          </div>
+
+          <div class="sidebar-card highlight-card">
+            <h3>Outils gratuits en ligne</h3>
+            <p>
+              Découvrez mes applications web interactives : simulateur de devis
+              en ligne et générateur de carte de visite numérique.
+            </p>
+            <a href="../applications.html" class="btn btn-primary btn-full"
+              >Accéder aux applications</a
+            >
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-info">
+          <a href="../index.html" class="footer-brand" aria-label="Retour à l'accueil Web &amp; Passion"><img src="../assets/logo-web-passion.webp" alt="Logo Web &amp; Passion" width="44" height="44" loading="lazy"><span>Web <span class="accent">&amp;</span> Passion</span></a>
+          <p><strong>Philippe Jireau</strong></p>
+          <p>
+            Création de sites internet &amp; SEO local à
+            Saint-Maximin-la-Sainte-Baume (83470)
+          </p>
+          <p>
+            Tél : <a href="tel:+33771236136">07&nbsp;71&nbsp;23&nbsp;61&nbsp;36</a>
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="../index.html">Accueil</a>
+          <a href="../tarifs.html">Tarifs</a>
+          <a href="../applications.html">Applications</a>
+          <a href="../contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">
+          <p>
+            &copy; 2026 Web &amp; Passion — Tous droits réservés.
+            Micro-entreprise en franchise de TVA (art. 293 B du CGI).
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/blog-article.js?v=20261126"></script>
+  </body>
+</html>

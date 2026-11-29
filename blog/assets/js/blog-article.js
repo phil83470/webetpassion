@@ -13,6 +13,22 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // 0b. Garantir l'affichage du logo dans le footer sur les pages actuelles et futures du blog
+    const footerInfo = document.querySelector(".footer-info");
+    if (footerInfo && !footerInfo.querySelector("img")) {
+        const firstP = footerInfo.querySelector("p");
+        if (firstP && firstP.textContent.includes("Web & Passion")) {
+            const link = document.createElement("a");
+            link.href = "../index.html";
+            link.className = "footer-brand";
+            link.setAttribute("aria-label", "Retour à l'accueil Web & Passion");
+            link.innerHTML =
+                '<img src="../assets/logo-web-passion.webp" alt="Logo Web &amp; Passion" width="44" height="44" loading="lazy">' +
+                '<span>Web <span class="accent">&amp;</span> Passion</span>';
+            firstP.replaceWith(link);
+        }
+    }
+
     // 1. Gestion du menu burger sur mobile
     const burgerBtn = document.getElementById("burgerBtn");
     const mainNav = document.getElementById("mainNav");
