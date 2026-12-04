@@ -682,3 +682,55 @@ body {
         text-align: center;
     }
 }
+
+.trial-profile-edit {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    color: #0f172a;
+}
+
+.trial-profile-edit summary {
+    font-weight: 700;
+    color: #1d4ed8;
+    cursor: pointer;
+}
+
+.trial-profile-form {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.trial-edit-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+@media (min-width: 600px) {
+    .trial-edit-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.trial-edit-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.trial-edit-grid input {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}

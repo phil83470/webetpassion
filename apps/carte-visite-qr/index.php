@@ -3,13 +3,35 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../trial/trial-core.php';
 
-$token = trim((string)($_GET['trial'] ?? ''));
-$trialCheck = wp_verify_trial($token, 'carte-visite-qr');
+$trialCheck = wp_resolve_trial('carte-visite-qr');
+$token = $trialCheck['token'];
 $trialStatus = $trialCheck['status'];
 $trial = $trialCheck['trial'];
 
 $isBlocked = ($trialStatus === 'expired' || $trialStatus === 'invalid');
 $isTrialActive = ($trialStatus === 'valid' && is_array($trial));
+
+$profileStatusMsg = '';
+$profileStatusType = '';
+
+if ($isTrialActive && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'save_profile') {
+    $updated = wp_update_trial_profile($token, 'carte-visite-qr', [
+        'prenom'     => $_POST['profile_prenom'] ?? '',
+        'nom'        => $_POST['profile_nom'] ?? '',
+        'email'      => $_POST['profile_email'] ?? '',
+        'entreprise' => $_POST['profile_entreprise'] ?? '',
+        'adresse'    => $_POST['profile_adresse'] ?? '',
+        'telephone'  => $_POST['profile_telephone'] ?? '',
+    ]);
+    if ($updated !== null) {
+        $trial = $updated;
+        $profileStatusMsg = 'Votre carte de visite a bien été mise à jour et sauvegardée.';
+        $profileStatusType = 'success';
+    } else {
+        $profileStatusMsg = 'Merci de renseigner tous les champs obligatoires avec un e-mail valide.';
+        $profileStatusType = 'error';
+    }
+}
 
 // Profil affiché : 100 % personnalisé avec les données du prospect en essai,
 // ou exemple neutre (zéro coordonnée personnelle de l'éditeur).
@@ -120,6 +142,29 @@ if (!$isBlocked && isset($_GET['action']) && $_GET['action'] === 'vcard') {
                     </div>
                     <a href="../../contact.html?app=Carte+de+Visite+Digitale+%26+QR+Code+Pro" class="trial-banner-cta">Commander la licence (89 €) →</a>
                 </div>
+
+                <?php if ($profileStatusMsg !== ''): ?>
+                    <div class="trial-banner" role="alert">
+                        <strong><?= wp_esc($profileStatusMsg) ?></strong>
+                    </div>
+                <?php endif; ?>
+
+                <details class="trial-profile-edit">
+                    <summary>Modifier &amp; sauvegarder ma carte de visite</summary>
+                    <form method="POST" action="index.php?trial=<?= rawurlencode($token) ?>" class="trial-profile-form">
+                        <input type="hidden" name="action" value="save_profile">
+                        <input type="hidden" name="trial_token" value="<?= wp_esc($token) ?>">
+                        <div class="trial-edit-grid">
+                            <label>Prénom * <input type="text" name="profile_prenom" value="<?= wp_esc($trial['prenom']) ?>" required></label>
+                            <label>Nom * <input type="text" name="profile_nom" value="<?= wp_esc($trial['nom']) ?>" required></label>
+                            <label>Entreprise * <input type="text" name="profile_entreprise" value="<?= wp_esc($trial['entreprise']) ?>" required></label>
+                            <label>E-mail * <input type="email" name="profile_email" value="<?= wp_esc($trial['email']) ?>" required></label>
+                            <label>Téléphone <input type="tel" name="profile_telephone" value="<?= wp_esc($trial['telephone'] ?? '') ?>"></label>
+                            <label>Adresse * <input type="text" name="profile_adresse" value="<?= wp_esc($trial['adresse']) ?>" required></label>
+                        </div>
+                        <button type="submit" class="trial-banner-cta">Enregistrer mes modifications</button>
+                    </form>
+                </details>
             <?php else: ?>
                 <div class="trial-banner" role="status">
                     <div>

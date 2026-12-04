@@ -63,6 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($errors)) {
         try {
             $trial = wp_create_trial($formData);
+            wp_set_trial_cookie($trial['app_slug'], $trial['token'], (int)$trial['expires_at']);
             $accessUrl = wp_build_app_url($trial['app_slug'], $trial['token']);
             wp_send_trial_emails($trial, $accessUrl);
 

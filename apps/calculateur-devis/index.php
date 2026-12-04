@@ -3,13 +3,35 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../trial/trial-core.php';
 
-$token = trim((string)($_GET['trial'] ?? $_POST['trial_token'] ?? ''));
-$trialCheck = wp_verify_trial($token, 'calculateur-devis');
+$trialCheck = wp_resolve_trial('calculateur-devis');
+$token = $trialCheck['token'];
 $trialStatus = $trialCheck['status'];
 $trial = $trialCheck['trial'];
 
 $isBlocked = ($trialStatus === 'expired' || $trialStatus === 'invalid');
 $isTrialActive = ($trialStatus === 'valid' && is_array($trial));
+
+$message_statut = '';
+$type_alerte = '';
+
+if ($isTrialActive && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'save_profile') {
+    $updated = wp_update_trial_profile($token, 'calculateur-devis', [
+        'prenom'     => $_POST['profile_prenom'] ?? '',
+        'nom'        => $_POST['profile_nom'] ?? '',
+        'email'      => $_POST['profile_email'] ?? '',
+        'entreprise' => $_POST['profile_entreprise'] ?? '',
+        'adresse'    => $_POST['profile_adresse'] ?? '',
+        'telephone'  => $_POST['profile_telephone'] ?? '',
+    ]);
+    if ($updated !== null) {
+        $trial = $updated;
+        $message_statut = 'Vos coordonnées d’essai ont bien été mises à jour et enregistrées.';
+        $type_alerte = 'success';
+    } else {
+        $message_statut = 'Merci de renseigner tous les champs obligatoires avec un e-mail valide.';
+        $type_alerte = 'error';
+    }
+}
 
 $prospectEntreprise = $isTrialActive ? $trial['entreprise'] : '';
 $prospectNomComplet = $isTrialActive ? trim($trial['prenom'] . ' ' . $trial['nom']) : '';
@@ -17,10 +39,7 @@ $prospectEmail      = $isTrialActive ? $trial['email'] : '';
 $prospectTel        = $isTrialActive ? ($trial['telephone'] ?? '') : '';
 $prospectAdresse    = $isTrialActive ? $trial['adresse'] : '';
 
-$message_statut = '';
-$type_alerte = '';
-
-if (!$isBlocked && $_SERVER['REQUEST_METHOD'] === 'POST') {
+if (!$isBlocked && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') !== 'save_profile') {
     $honeypot = trim((string)($_POST['website_url_hp'] ?? ''));
 
     if ($honeypot !== '') {
@@ -132,6 +151,45 @@ if (!$isBlocked && $_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                     <a href="../../contact.html?app=Calculateur+de+Devis+Express" class="trial-banner-cta">Commander la licence (190 €) →</a>
                 </div>
+
+                <details class="trial-profile-edit">
+                    <summary>Modifier &amp; sauvegarder mes coordonnées d’essai</summary>
+                    <form method="POST" action="index.php?trial=<?= rawurlencode($token) ?>" class="trial-profile-form">
+                        <input type="hidden" name="action" value="save_profile">
+                        <input type="hidden" name="trial_token" value="<?= wp_esc($token) ?>">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="profile_prenom">Prénom *</label>
+                                <input type="text" id="profile_prenom" name="profile_prenom" value="<?= wp_esc($trial['prenom']) ?>" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile_nom">Nom *</label>
+                                <input type="text" id="profile_nom" name="profile_nom" value="<?= wp_esc($trial['nom']) ?>" required>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="profile_entreprise">Entreprise *</label>
+                                <input type="text" id="profile_entreprise" name="profile_entreprise" value="<?= wp_esc($trial['entreprise']) ?>" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile_email">E-mail *</label>
+                                <input type="email" id="profile_email" name="profile_email" value="<?= wp_esc($trial['email']) ?>" required>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="profile_telephone">Téléphone</label>
+                                <input type="tel" id="profile_telephone" name="profile_telephone" value="<?= wp_esc($trial['telephone'] ?? '') ?>">
+                            </div>
+                            <div class="form-group">
+                                <label for="profile_adresse">Adresse *</label>
+                                <input type="text" id="profile_adresse" name="profile_adresse" value="<?= wp_esc($trial['adresse']) ?>" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-submit">Enregistrer mes coordonnées</button>
+                    </form>
+                </details>
             <?php else: ?>
                 <div class="trial-banner" role="status">
                     <div>

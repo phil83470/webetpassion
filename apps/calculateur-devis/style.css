@@ -546,3 +546,21 @@ body {
         text-align: center;
     }
 }
+
+.trial-profile-edit {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.trial-profile-edit summary {
+    font-weight: 700;
+    color: #1d4ed8;
+    cursor: pointer;
+}
+
+.trial-profile-form {
+    margin-top: 14px;
+}

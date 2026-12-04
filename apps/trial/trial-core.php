@@ -303,6 +303,131 @@ function wp_build_app_url(string $appSlug, string $token): string
     return WP_SITE_BASE_URL . $path . '?trial=' . rawurlencode($token);
 }
 
+function wp_trial_cookie_name(string $appSlug): string
+{
+    return 'wp_trial_' . preg_replace('/[^a-z0-9_]/', '_', strtolower($appSlug));
+}
+
+function wp_set_trial_cookie(string $appSlug, string $token, int $expiresAt): void
+{
+    if (headers_sent()) {
+        return;
+    }
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['SERVER_PORT'] ?? '') === '443');
+    setcookie(wp_trial_cookie_name($appSlug), $token, [
+        'expires'  => $expiresAt,
+        'path'     => '/',
+        'secure'   => $isHttps,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+}
+
+function wp_clear_trial_cookie(string $appSlug): void
+{
+    if (headers_sent()) {
+        return;
+    }
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['SERVER_PORT'] ?? '') === '443');
+    setcookie(wp_trial_cookie_name($appSlug), '', [
+        'expires'  => time() - 3600,
+        'path'     => '/',
+        'secure'   => $isHttps,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+}
+
+/**
+ * Résout et vérifie le jeton d'essai depuis GET (?trial= ou ?token=), POST ou Cookie sécurisé.
+ */
+function wp_resolve_trial(string $expectedApp): array
+{
+    $urlToken = trim((string)($_GET['trial'] ?? $_GET['token'] ?? $_POST['trial_token'] ?? ''));
+    $cookieName = wp_trial_cookie_name($expectedApp);
+    $cookieToken = trim((string)($_COOKIE[$cookieName] ?? ''));
+
+    $token = $urlToken !== '' ? $urlToken : $cookieToken;
+    $check = wp_verify_trial($token, $expectedApp);
+
+    if ($check['status'] === 'valid' && is_array($check['trial'])) {
+        if ($cookieToken !== $token) {
+            wp_set_trial_cookie($expectedApp, $token, (int)$check['trial']['expires_at']);
+        }
+    } elseif (($check['status'] === 'invalid' || $check['status'] === 'expired') && $urlToken === '' && $cookieToken !== '') {
+        // Si un vieux cookie est invalide, on le nettoie tout en conservant le statut
+        if ($check['status'] === 'invalid') {
+            wp_clear_trial_cookie($expectedApp);
+        }
+    }
+
+    $check['token'] = $token;
+    return $check;
+}
+
+/**
+ * Met à jour les coordonnées du prospect pour un essai actif.
+ */
+function wp_update_trial_profile(string $token, string $expectedApp, array $fields): ?array
+{
+    $check = wp_verify_trial($token, $expectedApp);
+    if ($check['status'] !== 'valid' || !is_array($check['trial'])) {
+        return null;
+    }
+
+    $prenom     = wp_clean_input((string)($fields['prenom'] ?? ''), 80);
+    $nom        = wp_clean_input((string)($fields['nom'] ?? ''), 80);
+    $email      = str_replace(["\r", "\n"], '', trim((string)($fields['email'] ?? '')));
+    $entreprise = wp_clean_input((string)($fields['entreprise'] ?? ''), 120);
+    $adresse    = wp_clean_input((string)($fields['adresse'] ?? ''), 200);
+    $telephone  = wp_clean_input((string)($fields['telephone'] ?? ''), 40);
+
+    if ($prenom === '' || $nom === '' || $entreprise === '' || $adresse === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        return null;
+    }
+
+    $pdo = wp_trial_pdo();
+    if ($pdo instanceof PDO) {
+        $stmt = $pdo->prepare(
+            'UPDATE trials SET prenom = :prenom, nom = :nom, email = :email, entreprise = :entreprise, adresse = :adresse, telephone = :telephone
+             WHERE token = :token AND app_slug = :app'
+        );
+        $stmt->execute([
+            ':prenom'     => $prenom,
+            ':nom'        => $nom,
+            ':email'      => $email,
+            ':entreprise' => $entreprise,
+            ':adresse'    => $adresse,
+            ':telephone'  => $telephone,
+            ':token'      => $token,
+            ':app'        => $expectedApp,
+        ]);
+        $updated = wp_verify_trial($token, $expectedApp);
+        return $updated['trial'] ?? null;
+    }
+
+    $rows = wp_trial_json_read();
+    $updatedRow = null;
+    foreach ($rows as &$row) {
+        if (($row['token'] ?? '') === $token && ($row['app_slug'] ?? '') === $expectedApp) {
+            $row['prenom']     = $prenom;
+            $row['nom']        = $nom;
+            $row['email']      = $email;
+            $row['entreprise'] = $entreprise;
+            $row['adresse']    = $adresse;
+            $row['telephone']  = $telephone;
+            $updatedRow = $row;
+            break;
+        }
+    }
+    unset($row);
+
+    if ($updatedRow !== null) {
+        wp_trial_json_write($rows);
+    }
+    return $updatedRow;
+}
+
 /**
  * Envoi d'e-mail avec en-têtes propres anti-spam.
  * Structure isolée : si vous installez PHPMailer + SMTP o2switch plus tard,
