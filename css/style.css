@@ -2155,8 +2155,8 @@ section[id],
 .notice {
   padding: 20px 24px;
   margin: 32px 0;
-  color: #fcf80b;
-  font-size: 0.9rem;
+  color: #0f172a;
+  font-size: 0.95rem;
 }
 
 .audio-toggle {
@@ -2299,6 +2299,11 @@ section[id],
   background: rgba(29, 78, 216, 0.06);
   border: 1px solid rgba(29, 78, 216, 0.2);
   border-radius: 14px;
+  color: var(--text);
+}
+
+.legal-page .notice strong {
+  color: #0f172a;
 }
 
 /* ==========================================================================
