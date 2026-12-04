@@ -23,6 +23,17 @@ Options -Indexes
     Require all denied
 </FilesMatch>
 
+# Bloquer l'accès HTTP direct aux fichiers Markdown (.md : AGENTS.md, README.md, etc.)
+<FilesMatch "\.md$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
 # En-têtes de protection HTTP
 <IfModule mod_headers.c>
     # Empêcher le navigateur de deviner le type MIME (protection contre attaques MIME)

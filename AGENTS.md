@@ -180,6 +180,24 @@ Avant de créer une nouvelle page ou une nouvelle fonctionnalité :
 
 Pour toute nouvelle application, vérifier son fonctionnement sur ordinateur et mobile ainsi que ses éventuelles dépendances.
 
+Pour toute modification d'une application PWA (`apps/*`), incrémenter systématiquement `CACHE_NAME` dans le fichier `sw.js` concerné (ex. `wep-devis-v2` → `wep-devis-v3`) afin de déclencher la mise à jour automatique du cache sur les smartphones des utilisateurs sans manipulation manuelle, et ne jamais mettre en cache les pages PHP dynamiques ni les jetons d'essai.
+
+### Standard obligatoire pour toute nouvelle application (`apps/*`)
+
+Toute future application ajoutée au catalogue doit appliquer l'architecture suivante :
+
+1. **Point d'entrée PHP unique :** utiliser uniquement `index.php` (ne pas laisser de `index.html` concurrent dans le dossier de l'app ; `apps/.htaccess` force `DirectoryIndex index.php index.html` et `manifest.json` doit définir `"start_url": "index.php"`).
+2. **Essai 7 jours automatisé & persistant :**
+   - Raccorder l'application au moteur centralisé `apps/trial/trial-core.php` (cataloguée dans `wp_trial_apps_catalog()`) et à `apps/essai.php?app=<slug>`.
+   - Utiliser `wp_resolve_trial('<slug>')` au début de `index.php` pour gérer à la fois le paramètre `?trial=` et le cookie sécurisé distinct `wp_trial_<slug>` (`HttpOnly`, `SameSite=Lax`, 7 jours).
+   - Bloquer l'accès avec un écran de fin d'essai et bouton de commande si le jeton est expiré ou invalide.
+   - Permettre au prospect de modifier et sauvegarder son profil (`wp_update_trial_profile()`, champs limités à 120 caractères).
+   - Conserver les en-têtes HTTP anti-cache (`Cache-Control: no-store, no-cache, must-revalidate, max-age=0`) pour éviter tout conflit avec le cache LiteSpeed d'o2switch, ainsi que la protection `.htaccess` (403 Forbidden) sur `apps/trial/` et `apps/trial/data/`.
+3. **Zéro donnée personnelle de l'éditeur :** ne jamais laisser les coordonnées de Philippe Jireau / Web & Passion (nom, SIRET, téléphone, adresse, e-mail) dans les `value=""`, vCards, QR codes ou documents/e-mails générés ; utiliser uniquement des `placeholder` neutres ou un profil fictif en aperçu public.
+4. **Sécurité formulaires & e-mails :** validation client + serveur stricte (`filter_var`, `strip_tags`, suppression `\r`/`\n`, échappement HTML `wp_esc`), champ honeypot invisible, blocage anti-double clic sur le bouton de soumission et en-têtes e-mail UTF-8 propres (`wp_send_mail()`).
+5. **PWA (`sw.js`) & Mobile-First :** ne mettre en cache que les ressources statiques (`style.css`, `app.js`, `manifest.json`), exclure strictement les `.php`, navigations et paramètres `?trial=` / `?action=`, purger les anciens caches dans `activate`, et vérifier l'affichage sans débordement dès `360px` de large.
+6. **Stockage des données actives hors racine web :** les données actives d'essai (JSON/SQLite) doivent être stockées hors de la racine web déployée par Git (ex. `dirname(__DIR__, 3) . '/trial_data_webetpassion'`) afin de ne jamais effacer les essais clients lors d'un déploiement cPanel.
+
 ## 8. SEO et référencement
 
 Pour toute intervention SEO :
