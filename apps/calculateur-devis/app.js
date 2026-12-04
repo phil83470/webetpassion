@@ -24,6 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const inputEstimationCache = document.getElementById("estimation_calculee");
 
     function calculerDevis() {
+        if (!selectTravaux || !inputSurface) return;
         const optionChoisie = selectTravaux.options[selectTravaux.selectedIndex];
         const prixMetreCarre = parseFloat(optionChoisie.getAttribute("data-prix")) || 0;
         const nomPrestation = optionChoisie.value;
@@ -43,28 +44,48 @@ document.addEventListener("DOMContentLoaded", function () {
         const min = Math.round(total * 0.9);
         const max = Math.round(total * 1.1);
 
-        // Mise à jour de l'affichage
-        surfaceValeur.textContent = surface;
-        prixTotalAffiche.textContent = total.toLocaleString("fr-FR");
-        fourchettePrix.textContent = "Fourchette estimée : " + min.toLocaleString("fr-FR") + " € à " + max.toLocaleString("fr-FR") + " €";
-
-        recapPrestation.textContent = nomPrestation;
-        recapSurface.textContent = surface + " m²";
-        recapEtat.textContent = texteEtat;
-
-        inputEstimationCache.value = total;
+        if (surfaceValeur) surfaceValeur.textContent = surface;
+        if (prixTotalAffiche) prixTotalAffiche.textContent = total.toLocaleString("fr-FR");
+        if (fourchettePrix) {
+            fourchettePrix.textContent = "Fourchette estimée : " + min.toLocaleString("fr-FR") + " € à " + max.toLocaleString("fr-FR") + " €";
+        }
+        if (recapPrestation) recapPrestation.textContent = nomPrestation;
+        if (recapSurface) recapSurface.textContent = surface + " m²";
+        if (recapEtat) recapEtat.textContent = texteEtat;
+        if (inputEstimationCache) inputEstimationCache.value = total;
     }
 
-    selectTravaux.addEventListener("change", calculerDevis);
-    inputSurface.addEventListener("input", calculerDevis);
-    radiosEtat.forEach(function (radio) {
-        radio.addEventListener("change", calculerDevis);
-    });
+    if (selectTravaux && inputSurface) {
+        selectTravaux.addEventListener("change", calculerDevis);
+        inputSurface.addEventListener("input", calculerDevis);
+        radiosEtat.forEach(function (radio) {
+            radio.addEventListener("change", calculerDevis);
+        });
+        calculerDevis();
+    }
 
-    // Calcul initial au chargement
-    calculerDevis();
+    // 3. Protection anti-double clic sur le formulaire d'estimation
+    const devisForm = document.getElementById("devisForm");
+    const submitBtn = document.getElementById("devisSubmitBtn");
+    if (devisForm && submitBtn) {
+        let isSubmitting = false;
+        devisForm.addEventListener("submit", function (e) {
+            if (isSubmitting) {
+                e.preventDefault();
+                return;
+            }
+            if (!devisForm.checkValidity()) {
+                e.preventDefault();
+                devisForm.reportValidity();
+                return;
+            }
+            isSubmitting = true;
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Envoi de l'estimation…";
+        });
+    }
 
-    // 3. Enregistrement du Service Worker (PWA) et bouton d'installation mobile
+    // 4. Enregistrement du Service Worker (PWA) et bouton d'installation mobile
     if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("sw.js").catch(function (err) {
             console.warn("Service Worker non actif en local :", err);

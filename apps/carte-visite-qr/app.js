@@ -15,21 +15,32 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // 2. Génération et téléchargement direct du fichier Contact (.vcf)
+    const profile = window.WP_CARD_PROFILE || {
+        prenom: "Camille",
+        nom: "Martin",
+        fullName: "Camille Martin",
+        entreprise: "Atelier Martin Rénovation",
+        telephone: "06 12 34 56 78",
+        email: "contact@exemple-entreprise.fr",
+        adresse: "12 rue de la République, 83470 Saint-Maximin",
+        url: window.location.href,
+        slug: "contact"
+    };
+
     const saveContactBtn = document.getElementById("saveContactBtn");
     if (saveContactBtn) {
         saveContactBtn.addEventListener("click", function () {
+            const vClean = (s) => String(s || "").replace(/[\r\n;]+/g, " ").trim();
             const vCardData = [
                 "BEGIN:VCARD",
                 "VERSION:3.0",
-                "N:JIREAU;Philippe;;;",
-                "FN:Philippe JIREAU",
-                "ORG:Web & Passion",
-                "TITLE:Conseiller & Développeur Web",
-                "TEL;TYPE=CELL:0771236136",
-                "EMAIL:bonjour@webetpassion.fr",
-                "URL:https://webetpassion.fr",
-                "ADR;TYPE=WORK:;;;Saint-Maximin-la-Sainte-Baume;;83470;France",
-                "NOTE:Création et dépannage de sites internet, assistance web, référencement SEO et solutions digitales.",
+                `N:${vClean(profile.nom)};${vClean(profile.prenom)};;;`,
+                `FN:${vClean(profile.fullName)}`,
+                `ORG:${vClean(profile.entreprise)}`,
+                `TEL;TYPE=CELL:${vClean(profile.telephone)}`,
+                `EMAIL:${vClean(profile.email)}`,
+                `URL:${vClean(profile.url)}`,
+                `ADR;TYPE=WORK:;;${vClean(profile.adresse)};;;;France`,
                 "END:VCARD"
             ].join("\r\n");
 
@@ -37,7 +48,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
-            a.download = "contact-philippe-jireau.vcf";
+            a.download = `contact-${profile.slug || "pro"}.vcf`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -50,8 +61,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (shareBtn) {
         shareBtn.addEventListener("click", async function () {
             const shareData = {
-                title: "Philippe JIREAU — Web & Passion",
-                text: "Voici les coordonnées professionnelles de Philippe JIREAU (Web & Passion) :",
+                title: `${profile.fullName} — ${profile.entreprise}`,
+                text: `Coordonnées professionnelles de ${profile.fullName} (${profile.entreprise}) :`,
                 url: window.location.href
             };
 
@@ -62,7 +73,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     // Annulation de l'utilisateur
                 }
             } else {
-                // Si sur ordinateur sans API Share : copie le lien dans le presse-papier
                 navigator.clipboard.writeText(window.location.href).then(function () {
                     alert("Lien de la carte de visite copié dans votre presse-papier !");
                 }).catch(function () {
@@ -74,7 +84,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // 4. Génération du QR Code SVG Haute Définition
     const qrContainer = document.getElementById("qrcodeCanvasWrap");
-    const targetUrl = "https://webetpassion.fr/apps/carte-visite-qr/";
+    const targetUrl = profile.url || window.location.href;
 
     // Générateur QR Code SVG autonome (ISO/IEC 18004, Versions 1 à 6, correction M)
     function generateQrSvg(url) {
