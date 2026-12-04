@@ -13,7 +13,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'vcard') {
     echo "TEL;TYPE=CELL:0771236136\r\n";
     echo "EMAIL:bonjour@webetpassion.fr\r\n";
     echo "URL:https://webetpassion.fr\r\n";
-    echo "ADR;TYPE=WORK:;;201 B Résidence Les Jardins de Marie;Saint-Maximin-la-Sainte-Baume;;83470;France\r\n";
+    echo "ADR;TYPE=WORK:;;;Saint-Maximin-la-Sainte-Baume;;83470;France\r\n";
     echo "NOTE:Création et dépannage de sites internet, assistance web, référencement SEO et solutions digitales.\r\n";
     echo "END:VCARD\r\n";
     exit;
@@ -76,7 +76,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'vcard') {
                     <li><a href="../../index.html">Retour au site</a></li>
                     <li><a href="../../tarifs.html">Nos Tarifs</a></li>
                     <li><button type="button" id="installPwaBtn" class="btn-pwa-install" hidden>Installer sur mobile</button></li>
-                    <li><a href="../../index.html#contact" class="nav-cta">Acheter cette App (89 €)</a></li>
+                    <li><a href="../../contact.html?app=Carte+de+Visite+Digitale+%26+QR+Code+Pro" class="nav-cta">Acheter cette App (89 €)</a></li>
                 </ul>
             </nav>
         </div>
@@ -206,7 +206,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'vcard') {
                         <span class="amount">89 €</span>
                         <span class="tva-mention">Paiement unique — TVA non applicable, art. 293 B du CGI</span>
                     </div>
-                    <a href="../../index.html#contact" class="btn-order-cta">Commander cette application</a>
+                    <a href="../../contact.html?app=Carte+de+Visite+Digitale+%26+QR+Code+Pro" class="btn-order-cta">Commander cette application</a>
                 </div>
 
             </aside>

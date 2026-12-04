@@ -14,22 +14,27 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $type_alerte = "success";
     } else {
         // 2. Nettoyage et sécurisation stricte des entrées
-        $nom = isset($_POST['client_nom']) ? htmlspecialchars(strip_tags(trim($_POST['client_nom'])), ENT_QUOTES, 'UTF-8') : '';
-        $telephone = isset($_POST['client_tel']) ? htmlspecialchars(strip_tags(trim($_POST['client_tel'])), ENT_QUOTES, 'UTF-8') : '';
-        $email_brut = isset($_POST['client_email']) ? trim($_POST['client_email']) : '';
-        $email = filter_var($email_brut, FILTER_SANITIZE_EMAIL);
-        $ville = isset($_POST['client_ville']) ? htmlspecialchars(strip_tags(trim($_POST['client_ville'])), ENT_QUOTES, 'UTF-8') : '';
-        
-        $prestation = isset($_POST['type_travaux']) ? htmlspecialchars(strip_tags(trim($_POST['type_travaux'])), ENT_QUOTES, 'UTF-8') : '';
+        $cleanText = static function (string $key): string {
+            $raw = isset($_POST[$key]) ? strip_tags(trim((string)$_POST[$key])) : '';
+            return str_replace(["\r", "\n"], ' ', $raw);
+        };
+
+        $nom = $cleanText('client_nom');
+        $telephone = $cleanText('client_tel');
+        $email_brut = isset($_POST['client_email']) ? trim((string)$_POST['client_email']) : '';
+        $email = str_replace(["\r", "\n"], '', filter_var($email_brut, FILTER_SANITIZE_EMAIL));
+        $ville = $cleanText('client_ville');
+
+        $prestation = $cleanText('type_travaux');
         $surface = isset($_POST['surface_m2']) ? intval($_POST['surface_m2']) : 0;
-        $etat = isset($_POST['etat_support']) ? htmlspecialchars(strip_tags(trim($_POST['etat_support'])), ENT_QUOTES, 'UTF-8') : '';
-        $estimation_total = isset($_POST['estimation_calculee']) ? htmlspecialchars(strip_tags(trim($_POST['estimation_calculee'])), ENT_QUOTES, 'UTF-8') : '';
+        $etat = $cleanText('etat_support');
+        $estimation_total = $cleanText('estimation_calculee');
 
         if (empty($nom) || empty($telephone) || !filter_var($email, FILTER_VALIDATE_EMAIL) || $surface <= 0) {
             $message_statut = "Veuillez remplir correctement tous les champs obligatoires.";
             $type_alerte = "error";
         } else {
-            $destinataire = "pjireau83@outlook.com";
+            $destinataire = "bonjour@webetpassion.fr";
             $sujet = "Nouvelle estimation de devis via l'Application - " . $nom;
             
             $corps_mail = "Nouvelle demande reçue depuis la démo Calculateur de Devis (Web et Passion) :\n\n";
@@ -44,17 +49,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $corps_mail .= "État du support : " . $etat . "\n";
             $corps_mail .= "Estimation calculée : " . $estimation_total . " €\n";
 
-            $headers = "From: noreply@" . $_SERVER['HTTP_HOST'] . "\r\n";
+            $headers = "From: Web & Passion <bonjour@webetpassion.fr>\r\n";
             $headers .= "Reply-To: " . $email . "\r\n";
             $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
             if (@mail($destinataire, $sujet, $corps_mail, $headers)) {
                 $message_statut = "Votre estimation détaillée a bien été envoyée ! Un conseiller vous recontactera sous 24h.";
                 $type_alerte = "success";
-            } else {
-                // En local (VS Code) ou si mail() est bloqué, on confirme le test de la démo
-                $message_statut = "Démo validée : Estimation enregistrée (" . $estimation_total . " €). Prêt pour l'envoi sur serveur.";
+            } elseif (in_array($_SERVER['SERVER_NAME'] ?? '', ['127.0.0.1', 'localhost'], true)) {
+                // En local uniquement, on confirme le test de la démo
+                $message_statut = "Démo locale validée : Estimation enregistrée (" . htmlspecialchars($estimation_total, ENT_QUOTES, 'UTF-8') . " €).";
                 $type_alerte = "success";
+            } else {
+                $message_statut = "Impossible d'envoyer votre estimation pour le moment. Merci de réessayer ou d'écrire à bonjour@webetpassion.fr.";
+                $type_alerte = "error";
             }
         }
     }
@@ -116,7 +124,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     <li><a href="../../index.html">Retour au site</a></li>
                     <li><a href="../../tarifs.html">Nos Tarifs</a></li>
                     <li><button type="button" id="installPwaBtn" class="btn-pwa-install" style="display: none;">Installer sur mobile</button></li>
-                    <li><a href="../../index.html#contact" class="nav-cta">Acheter cette App (190 €)</a></li>
+                    <li><a href="../../contact.html?app=Calculateur+de+Devis+Express" class="nav-cta">Acheter cette App (190 €)</a></li>
                 </ul>
             </nav>
         </div>
@@ -236,7 +244,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     <h3>Vous êtes artisan ?</h3>
                     <p>Intégrez ce calculateur personnalisé avec vos propres tarifs sur votre site ou votre téléphone.</p>
                     <p class="tva-mention">Prix clé en main : <strong>190 €</strong> (TVA non applicable, art. 293 B du CGI).</p>
-                    <a href="../../index.html#contact" class="btn-buy-now">Commander mon application</a>
+                    <a href="../../contact.html?app=Calculateur+de+Devis+Express" class="btn-buy-now">Commander mon application</a>
                 </div>
             </aside>
         </div>

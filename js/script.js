@@ -319,6 +319,25 @@ const contactForm = document.querySelector("#contact-form");
 const formSuccess = document.querySelector("#form-success");
 
 if (contactForm) {
+  const urlParams = new URLSearchParams(window.location.search);
+  const requestedApp = urlParams.get("app")?.trim();
+
+  if (requestedApp) {
+    const subjectField = document.querySelector("#subject");
+    const messageField = document.querySelector("#message");
+    if (subjectField) {
+      const appOption = Array.from(subjectField.options).find((opt) =>
+        opt.value.startsWith("Application Web"),
+      );
+      if (appOption) {
+        subjectField.value = appOption.value;
+      }
+    }
+    if (messageField && !messageField.value.trim()) {
+      messageField.value = `Bonjour Philippe,\n\nJe souhaite démarrer l'essai gratuit 7 jours / obtenir des informations sur l'application : ${requestedApp}.\n`;
+    }
+  }
+
   contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 

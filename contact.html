@@ -166,6 +166,11 @@
 
       <form class="contact-form reveal" id="contact-form" action="send-mail.php" method="post">
 
+        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+          <label for="website">Site web</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
         <label for="name">
           Ton nom
         </label>
@@ -231,7 +236,7 @@
         </button>
 
         <p class="form-note">
-          Ton message arrive directement dans ma boîte mail (sans engagement).
+          Ton message arrive directement dans ma boîte mail (sans engagement). Tes données sont utilisées uniquement pour répondre à ta demande (voir la <a href="politique-confidentialite.html">politique de confidentialité</a>).
         </p>
 
         <p class="form-success" id="form-success" aria-live="polite"></p>

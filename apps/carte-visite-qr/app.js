@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 "TEL;TYPE=CELL:0771236136",
                 "EMAIL:bonjour@webetpassion.fr",
                 "URL:https://webetpassion.fr",
-                "ADR;TYPE=WORK:;;201 B Résidence Les Jardins de Marie;Saint-Maximin-la-Sainte-Baume;;83470;France",
+                "ADR;TYPE=WORK:;;;Saint-Maximin-la-Sainte-Baume;;83470;France",
                 "NOTE:Création et dépannage de sites internet, assistance web, référencement SEO et solutions digitales.",
                 "END:VCARD"
             ].join("\r\n");
