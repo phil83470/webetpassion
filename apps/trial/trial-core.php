@@ -10,6 +10,13 @@ const WP_TRIAL_DAYS = 7;
 const WP_ADMIN_EMAIL = 'bonjour@webetpassion.fr';
 const WP_SITE_BASE_URL = 'https://webetpassion.fr';
 
+// En-têtes anti-cache systématiques pour éviter tout conflit avec LiteSpeed (o2switch)
+if (PHP_SAPI !== 'cli' && !headers_sent()) {
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+    header('Pragma: no-cache');
+    header('Expires: 0');
+}
+
 function wp_trial_apps_catalog(): array
 {
     return [
@@ -375,12 +382,12 @@ function wp_update_trial_profile(string $token, string $expectedApp, array $fiel
         return null;
     }
 
-    $prenom     = wp_clean_input((string)($fields['prenom'] ?? ''), 80);
-    $nom        = wp_clean_input((string)($fields['nom'] ?? ''), 80);
-    $email      = str_replace(["\r", "\n"], '', trim((string)($fields['email'] ?? '')));
+    $prenom     = wp_clean_input((string)($fields['prenom'] ?? ''), 120);
+    $nom        = wp_clean_input((string)($fields['nom'] ?? ''), 120);
+    $email      = wp_clean_input((string)($fields['email'] ?? ''), 120);
     $entreprise = wp_clean_input((string)($fields['entreprise'] ?? ''), 120);
-    $adresse    = wp_clean_input((string)($fields['adresse'] ?? ''), 200);
-    $telephone  = wp_clean_input((string)($fields['telephone'] ?? ''), 40);
+    $adresse    = wp_clean_input((string)($fields['adresse'] ?? ''), 120);
+    $telephone  = wp_clean_input((string)($fields['telephone'] ?? ''), 120);
 
     if ($prenom === '' || $nom === '' || $entreprise === '' || $adresse === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         return null;
