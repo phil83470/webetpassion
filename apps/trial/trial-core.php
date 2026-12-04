@@ -46,7 +46,7 @@ function wp_trial_apps_catalog(): array
 
 function wp_trial_data_dir(): string
 {
-    $dir = __DIR__ . '/data';
+    $dir = is_dir('/home/jiph2812') ? '/home/jiph2812/trial_data_webetpassion' : (__DIR__ . '/data');
     if (!is_dir($dir)) {
         @mkdir($dir, 0750, true);
     }
