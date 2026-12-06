@@ -1,9 +1,31 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
 
+function closeMobileMenu() {
+  nav?.classList.remove("open");
+  menuToggle?.setAttribute("aria-expanded", "false");
+  menuToggle?.setAttribute("aria-label", "Ouvrir le menu");
+  document.body.classList.remove("menu-open");
+}
+
 menuToggle?.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(open));
+  if (!nav) {
+    return;
+  }
+
+  const isOpen = nav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Fermer le menu" : "Ouvrir le menu",
+  );
+  document.body.classList.toggle("menu-open", isOpen);
+});
+
+document.querySelectorAll(".nav a").forEach((link) => {
+  link.addEventListener("click", () => {
+    closeMobileMenu();
+  });
 });
 
 const modal = document.querySelector("#orderModal");
@@ -44,8 +66,11 @@ closeButtons.forEach((button) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && modal.classList.contains("open")) {
-    closeModal();
+  if (event.key === "Escape") {
+    if (modal?.classList.contains("open")) {
+      closeModal();
+    }
+    closeMobileMenu();
   }
 });
 
