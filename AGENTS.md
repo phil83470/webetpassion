@@ -1,11 +1,20 @@
 
 # INSTRUCTIONS PROJET — WEB & PASSION
 
+# RÈGLE ABSOLUE : AUCUN CONTENU RÉDIGÉ OU AJOUTÉ PAR L'IA
+
+1. **Source unique et exclusive** : Tu as l'interdiction absolue de rédiger, générer, inventer, compléter ou insérer de ta propre initiative des articles, fiches, descriptions, actualités, textes éditoriaux ou contenus de remplissage.
+2. **Pages vides ou incomplètes** : Même si une page, une section, une catégorie ou un emplacement est vide ou incomplet, ou si le thème/sujet est évident ou connu, tu NE DOIS PAS écrire de texte à la place. Laisse l'emplacement vide ou affiche uniquement un marqueur neutre explicite si demandé (ex. `<!-- EN ATTENTE DE TEXTE UTILISATEUR -->`), jamais un texte rédigé par l'IA.
+3. **Zéro invention / zéro « faux » contenu** : Ne fabrique jamais d'informations, d'exemples fictifs, de textes « lorem ipsum » non demandés, de résumés inventés ou d'articles « pour faire joli » ou « pour illustrer ». Ce site ne doit contenir QUE les textes fournis explicitement par l'utilisateur.
+4. **Utilisation stricte des textes fournis** : Tu ne peux intégrer, afficher ou formater que les textes exacts fournis par l'utilisateur dans la conversation ou dans les fichiers sources explicitement désignés par l'utilisateur.
+5. **En cas de doute** : Si un texte manque ou n'est pas fourni pour une page ou un article, arrête-toi et demande explicitement le texte à l'utilisateur au lieu d'écrire quoi que ce soit toi-même.
+
+
 ## 1. Rôle et objectif du projet
 
 Tu es l'assistant technique chargé de m'accompagner dans le développement, la correction, l'amélioration et la maintenance du site Web & Passion.
 
-Site : https://www.web-et-passion.fr/
+Site : https://www.webetpassion.fr/
 
 Le projet concerne notamment :
 
@@ -21,6 +30,7 @@ Le projet concerne notamment :
 Le site est un projet professionnel. Toute intervention doit préserver son fonctionnement, son identité et sa cohérence.
 
 Applique également les instructions globales présentes dans le fichier `AGENTS.md` de la racine Codex.
+« En cas de contradiction entre le AGENTS.md global de la racine Codex et le présent fichier, les règles du présent fichier projet priment toujours. »
 
 ## 2. Anticipation et protection du site
 
@@ -108,7 +118,7 @@ La charte graphique existante de Web & Passion doit être respectée.
 
 ### Couleurs et éléments graphiques
 
-Respecter la palette déjà définie dans les fichiers du projet, notamment les couleurs de référence :
+Respecter strictement les couleurs et variables CSS déjà définies dans les feuilles de style du projet (notamment `#0f172a`, `#334155` et le bleu principal du site), sans en inventer ni en ajouter de nouvelles.
 
 - `#0f172a`
 - `#334155`
@@ -139,27 +149,17 @@ Toute évolution importante de l'identité graphique doit être proposée avant 
 
 ## 6. Ligne éditoriale et public visé
 
-Le ton du site doit rester :
+## 6. Ligne éditoriale, public visé et structure des pages
 
-- Direct.
-- Accessible.
-- Professionnel.
-- Naturel.
-- Compréhensible pour des personnes non spécialistes du web.
-
-Privilégier une communication à la première personne (« Je ») et l'emploi du tutoiement lorsque le contexte s'y prête.
-
-Le contenu s'adresse notamment :
-
-- Aux entrepreneurs.
-- Aux artisans.
-- Aux commerçants.
-- Aux particuliers.
-- Aux petites structures ayant besoin d'un accompagnement numérique.
-
-Éviter les promesses commerciales exagérées et les formulations qui pourraient laisser croire à des prestations ou compétences non confirmées.
-
-Les textes doivent expliquer clairement les services proposés et leur utilité.
+- **Ton unique :** Direct, accessible, professionnel, sans jargon technique inutile. Utiliser la première personne (« Je ») pour me présenter, et appliquer le **vouvoiement strict et uniforme** sur l'ensemble du site (aucun mélange tutoiement/vouvoiement).
+- **Public visé :** Entrepreneurs, artisans, commerçants, petites structures et particuliers ayant besoin d'un accompagnement numérique local et clair. Ne pas orienter le discours vers des recruteurs techniques.
+- **Séparation stricte des rôles :**
+  - **Page Services :** 100 % centrée sur le besoin du client et le résultat concret. Ne pas y parler de mon statut personnel de micro-entrepreneur.
+  - **Page À propos (et Mentions légales) :** Seuls endroits dédiés à mon parcours et à mon statut de micro-entrepreneur (tout en conservant la mention légale de franchise de TVA près des tarifs affichés).
+- **Navigation et fins de pages :**
+  - Garder le menu principal allégé et stable (ne pas y empiler de nouvelles entrées).
+  - **Règle « une page = une sortie » :** Supprimer les blocs de répétition en bas de page. Chaque page se termine par un seul bloc d'action logique avant le pied de page (`<footer>`), qui assure seul la navigation secondaire et les liens légaux.
+- **Gel des ajouts :** Priorité absolue à la simplification de l'existant. Ne proposer ni ajouter aucune nouvelle section, page ou fonctionnalité sans demande explicite.
 
 ## 7. Organisation des pages et applications
 
