@@ -176,25 +176,25 @@ const serviceDetails = {
   depannage: {
     title: "Assistance & dépannage",
 
-    text: "Tu as un problème avec ton site, un affichage cassé sur mobile, un formulaire en panne ou une modification urgente ? Je regarde avec toi ce qui bloque et je règle le souci rapidement.",
+    text: "Vous avez un problème avec votre site, un affichage cassé sur mobile, un formulaire en panne ou une modification urgente ? Je regarde avec vous ce qui bloque et je règle le souci rapidement.",
   },
 
   site: {
     title: "Site web & intégration",
 
-    text: "Tu veux améliorer un site existant, créer ton site sur mesure ou renforcer ton équipe en HTML5, CSS3, JS vanilla et PHP ? Je m'occupe de la structure, du contenu et du code propre.",
+    text: "Vous voulez améliorer un site existant ou créer votre site sur mesure ? Je m'occupe de la structure, du contenu et du code propre.",
   },
 
   seo: {
     title: "Référencement SEO local",
 
-    text: "Je t'aide à optimiser tes bases SEO : titres, contenus, structure des pages, vitesse et visibilité locale à Saint-Maximin-la-Sainte-Baume et dans le Var pour que Google comprenne bien ton activité.",
+    text: "Je vous aide à optimiser vos bases SEO : titres, contenus, structure des pages, vitesse et visibilité locale à Saint-Maximin-la-Sainte-Baume et dans le Var pour que Google comprenne bien votre activité.",
   },
 
   ia: {
     title: "IA & outils numériques",
 
-    text: "L'intelligence artificielle peut te faire gagner un temps précieux pour rédiger, trouver des idées ou automatiser certaines tâches. Je te montre comment l'utiliser concrètement et simplement.",
+    text: "L'intelligence artificielle peut vous faire gagner un temps précieux pour rédiger, trouver des idées ou automatiser certaines tâches. Je vous montre comment l'utiliser concrètement et simplement.",
   },
 };
 
@@ -259,25 +259,25 @@ const diagnosticDetails = {
   depannage: {
     title: "L'assistance & le dépannage",
 
-    text: "Ton besoin correspond à une recherche de panne ou à une réparation rapide sur ton site. Je peux regarder ça avec toi dès maintenant.",
+    text: "Votre besoin correspond à une recherche de panne ou à une réparation rapide sur votre site. Je peux regarder ça avec vous dès maintenant.",
   },
 
   site: {
     title: "Le site web sur mesure",
 
-    text: "Ton besoin correspond à la création, la refonte ou l'amélioration d'un site web. Je m'occupe de tout de A à Z.",
+    text: "Votre besoin correspond à la création, la refonte ou l'amélioration d'un site web. Je m'occupe de tout de A à Z.",
   },
 
   seo: {
     title: "Le référencement SEO local",
 
-    text: "Ton besoin correspond à un travail sur ta visibilité et la compréhension de ton site par Google.",
+    text: "Votre besoin correspond à un travail sur votre visibilité et la compréhension de votre site par Google.",
   },
 
   ia: {
     title: "L'IA & les outils numériques",
 
-    text: "Ton besoin correspond à la découverte ou à la mise en place d'outils d'intelligence artificielle adaptés à ton activité.",
+    text: "Votre besoin correspond à la découverte ou à la mise en place d'outils d'intelligence artificielle adaptés à votre activité.",
   },
 };
 
